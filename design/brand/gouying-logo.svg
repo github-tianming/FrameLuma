@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440">
+  <title>构影 GOUYING · 主标志</title>
+  <defs>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFC46B" stop-opacity="0.70"/>
+      <stop offset="0.45" stop-color="#FFB454" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#FFB454" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="0.36" cy="0.32" r="0.78">
+      <stop offset="0" stop-color="#FFE9C6"/>
+      <stop offset="0.42" stop-color="#FFB454"/>
+      <stop offset="1" stop-color="#F28C28"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB454" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFB454" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="amberText" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD08A"/>
+      <stop offset="1" stop-color="#FFB454"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 图形：框 × 光 -->
+  <g transform="translate(-42,-46)">
+    <path d="M320 244 L398 352 L372 372 L304 256 Z" fill="url(#beam)"/>
+    <rect x="112" y="148" width="288" height="216" rx="30" fill="none" stroke="#F5F0E6" stroke-width="14"/>
+    <g stroke="#F5F0E6" stroke-width="5" opacity="0.26">
+      <line x1="208" y1="156" x2="208" y2="356"/>
+      <line x1="304" y1="156" x2="304" y2="356"/>
+      <line x1="120" y1="220" x2="392" y2="220"/>
+      <line x1="120" y1="292" x2="392" y2="292"/>
+    </g>
+    <g fill="none" stroke="#58C4C0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M250 186 L250 166 L270 166"/>
+      <path d="M338 166 L358 166 L358 186"/>
+      <path d="M358 254 L358 274 L338 274"/>
+      <path d="M270 274 L250 274 L250 254"/>
+    </g>
+    <circle cx="304" cy="220" r="92" fill="url(#sunGlow)"/>
+    <circle cx="304" cy="220" r="32" fill="url(#sun)"/>
+    <circle cx="293" cy="208" r="7.5" fill="#FFF6E4" opacity="0.92"/>
+  </g>
+
+  <!-- 中文字标 -->
+  <text x="404" y="236" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="172" font-weight="900" letter-spacing="10" fill="#F5F0E6">构影</text>
+
+  <!-- 英文字标 -->
+  <text x="410" y="304" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="34" font-weight="700" letter-spacing="21" fill="url(#amberText)">GOUYING</text>
+
+  <!-- 分隔线 -->
+  <line x1="410" y1="334" x2="1130" y2="334" stroke="#2A2F3A" stroke-width="2"/>
+
+  <!-- 口号 -->
+  <text x="410" y="386" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="34" font-weight="400" letter-spacing="5" fill="#9AA1AF">构图有章，光影有法</text>
+  <text x="1130" y="386" text-anchor="end" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="20" font-weight="400" letter-spacing="4" fill="#5B6270">手机摄影 · AI 相机指导</text>
+</svg>

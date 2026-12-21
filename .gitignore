@@ -1,0 +1,7 @@
+# 根目录通用忽略（Android 工程的忽略规则见 android/.gitignore）
+.tmp/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.log

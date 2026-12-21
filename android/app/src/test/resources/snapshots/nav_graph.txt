@@ -1,0 +1,5 @@
+home|tab_home|Home
+learn|tab_learn|Learn
+ai_camera|tab_ai_camera|AiCamera
+practice|tab_practice|Practice
+profile|tab_profile|Profile

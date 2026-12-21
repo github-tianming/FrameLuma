@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440">
+  <title>构影 GOUYING · 单色标志（白）</title>
+
+  <!-- 图形：框 × 光（单色） -->
+  <g transform="translate(-42,-46)">
+    <path d="M320 244 L398 352 L372 372 L304 256 Z" fill="#FFFFFF" opacity="0.16"/>
+    <rect x="112" y="148" width="288" height="216" rx="30" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+    <g stroke="#FFFFFF" stroke-width="5" opacity="0.30">
+      <line x1="208" y1="156" x2="208" y2="356"/>
+      <line x1="304" y1="156" x2="304" y2="356"/>
+      <line x1="120" y1="220" x2="392" y2="220"/>
+      <line x1="120" y1="292" x2="392" y2="292"/>
+    </g>
+    <g fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75">
+      <path d="M250 186 L250 166 L270 166"/>
+      <path d="M338 166 L358 166 L358 186"/>
+      <path d="M358 254 L358 274 L338 274"/>
+      <path d="M270 274 L250 274 L250 254"/>
+    </g>
+    <circle cx="304" cy="220" r="62" fill="#FFFFFF" opacity="0.10"/>
+    <circle cx="304" cy="220" r="32" fill="#FFFFFF"/>
+  </g>
+
+  <text x="404" y="236" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="172" font-weight="900" letter-spacing="10" fill="#FFFFFF">构影</text>
+  <text x="410" y="304" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="34" font-weight="700" letter-spacing="21" fill="#FFFFFF" opacity="0.82">GOUYING</text>
+  <line x1="410" y1="334" x2="1130" y2="334" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2"/>
+  <text x="410" y="386" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="34" font-weight="400" letter-spacing="5" fill="#FFFFFF" opacity="0.72">构图有章，光影有法</text>
+  <text x="1130" y="386" text-anchor="end" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="20" font-weight="400" letter-spacing="4" fill="#FFFFFF" opacity="0.5">手机摄影 · AI 相机指导</text>
+</svg>

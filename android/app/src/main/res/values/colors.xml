@@ -1,0 +1,4 @@
+<resources>
+    <!-- 骨架阶段只需窗口背景色；完整品牌色令牌见 tasks 2.2（design.md 决策 10） -->
+    <color name="gouying_ink">#0E1014</color>
+</resources>

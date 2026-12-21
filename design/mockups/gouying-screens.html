@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>构影 GOUYING · 关键界面高保真稿</title>
+<style>
+  :root{
+    --ink:#0B0C10; --bg:#0E1014; --surface:#171A21; --raised:#20242E; --line:#2A2F3A;
+    --paper:#F5F0E6; --muted:#9AA1AF; --dim:#5B6270;
+    --light:#FFB454; --lightDeep:#F28C28; --guide:#58C4C0; --warn:#FF6B5E; --ok:#6FCF97;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#07080B}
+  body{
+    width:1800px; padding:46px 60px 60px;
+    font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;
+    color:var(--paper); position:relative; overflow:hidden;
+  }
+  .bg-glow{position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(600px 420px at 82% 6%, rgba(242,140,40,.20), transparent 70%),
+      radial-gradient(560px 420px at 6% 96%, rgba(88,196,192,.10), transparent 70%);}
+  .page-head{position:relative; display:flex; align-items:center; justify-content:space-between; margin-bottom:30px}
+  .brand{display:flex; align-items:center; gap:14px}
+  .brand .mark{width:44px; height:44px}
+  .brand h1{font-size:28px; font-weight:900; letter-spacing:1px}
+  .brand h1 span{font-size:14px; font-weight:700; letter-spacing:6px; color:var(--light); margin-left:8px}
+  .brand p{font-size:12px; color:var(--muted); margin-top:2px; letter-spacing:1px}
+  .page-head .meta{font-size:12px; color:var(--dim); letter-spacing:1px; text-align:right; line-height:1.7}
+
+  .stage{position:relative; display:flex; gap:34px; align-items:flex-start}
+  .unit{width:390px}
+  .phone{
+    width:390px; height:844px; border-radius:48px; background:var(--bg);
+    border:1px solid var(--line); overflow:hidden; position:relative;
+    box-shadow:0 30px 70px rgba(0,0,0,.55), 0 0 0 6px #050608, 0 0 0 7px #1C2029;
+  }
+  .caption{margin-top:16px; display:grid; grid-template-columns:auto 1fr; column-gap:10px; row-gap:3px; align-items:baseline}
+  .caption b{font-size:15px; font-weight:700; white-space:nowrap}
+  .caption span{grid-column:2; font-size:11.5px; color:var(--muted); line-height:1.5}
+  .caption i{grid-row:1; font-style:normal; font-size:11px; font-weight:800; color:var(--light); letter-spacing:1px}
+
+  /* 状态栏 */
+  .status{height:46px; padding:14px 26px 0; display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; position:relative; z-index:5}
+  .status .right{display:flex; gap:6px; align-items:center; opacity:.9}
+  .sig{display:flex; gap:2px; align-items:flex-end}
+  .sig i{display:block; width:3px; background:var(--paper); border-radius:1px}
+  .bat{width:20px; height:10px; border:1.5px solid var(--paper); border-radius:3px; padding:1.5px; opacity:.9}
+  .bat i{display:block; height:100%; width:70%; background:var(--paper); border-radius:1px}
+
+  /* 底部导航 */
+  .nav{position:absolute; left:0; right:0; bottom:0; height:78px; padding:10px 18px 16px;
+    display:flex; justify-content:space-between; align-items:center;
+    background:linear-gradient(180deg, rgba(14,16,20,0), rgba(14,16,20,.96) 38%);
+    border-top:1px solid rgba(42,47,58,.7); z-index:20}
+  .nav .item{width:58px; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:10px; color:var(--dim)}
+  .nav .item svg{width:20px; height:20px; stroke:var(--dim); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+  .nav .item.on{color:var(--paper)}
+  .nav .item.on svg{stroke:var(--paper)}
+  .nav .cam{width:56px; height:56px; border-radius:50%; background:linear-gradient(140deg,#FFC46B,#F28C28);
+    display:flex; align-items:center; justify-content:center; margin-top:-26px;
+    box-shadow:0 8px 22px rgba(242,140,40,.35), 0 0 0 5px var(--bg)}
+  .nav .cam div{width:22px; height:22px; border-radius:50%; border:2.5px solid var(--ink); position:relative}
+  .nav .cam div:after{content:''; position:absolute; inset:3px; border-radius:50%; background:var(--ink)}
+
+  /* ============ 01 首页 ============ */
+  .home-head{padding:8px 22px 0; display:flex; justify-content:space-between; align-items:flex-start}
+  .home-head .k{font-size:11px; color:var(--muted); letter-spacing:1.5px}
+  .home-head h2{font-size:25px; font-weight:900; margin-top:5px; letter-spacing:.5px}
+  .lvl{font-size:11px; font-weight:700; color:var(--light); border:1px solid rgba(255,180,84,.45);
+    padding:6px 11px; border-radius:999px; background:rgba(255,180,84,.08); white-space:nowrap; margin-top:4px}
+  .cont{margin:16px 20px 0; padding:16px 16px 14px; border-radius:22px; position:relative; overflow:hidden;
+    background:linear-gradient(135deg,#2A1F13 0%,#1A1B21 62%); border:1px solid rgba(255,180,84,.32)}
+  .cont:after{content:''; position:absolute; right:-30px; top:-34px; width:120px; height:120px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,180,84,.28), transparent 70%)}
+  .cont .tag{font-size:10.5px; color:var(--light); font-weight:700; letter-spacing:.6px}
+  .cont h3{font-size:17px; font-weight:800; margin-top:6px}
+  .cont .bar{height:4px; border-radius:2px; background:rgba(245,240,230,.12); margin-top:12px; overflow:hidden}
+  .cont .bar i{display:block; height:100%; width:45%; border-radius:2px; background:linear-gradient(90deg,#FFC46B,#F28C28)}
+  .cont .foot{display:flex; justify-content:space-between; align-items:center; margin-top:11px}
+  .cont .foot span{font-size:11px; color:var(--muted)}
+  .btn-amber{background:linear-gradient(140deg,#FFC46B,#F28C28); color:var(--ink); font-size:12px; font-weight:800;
+    padding:7px 16px; border-radius:999px}
+  .sec{margin:18px 22px 0; display:flex; justify-content:space-between; align-items:center}
+  .sec b{font-size:14.5px; font-weight:800}
+  .sec span{font-size:11.5px; color:var(--guide)}
+  .days{display:flex; justify-content:space-between; margin:12px 22px 0}
+  .day{width:40px; text-align:center; font-size:10px; color:var(--dim)}
+  .day i{display:flex; width:36px; height:36px; border-radius:50%; margin:0 auto 5px; align-items:center; justify-content:center;
+    font-style:normal; font-weight:800; font-size:12px; background:var(--surface); border:1px solid var(--line); color:var(--muted)}
+  .day.done i{background:rgba(111,207,151,.12); border-color:rgba(111,207,151,.45); color:var(--ok)}
+  .day.now i{background:linear-gradient(140deg,#FFC46B,#F28C28); border-color:transparent; color:var(--ink); box-shadow:0 6px 16px rgba(242,140,40,.3)}
+  .day.now{color:var(--paper); font-weight:700}
+  .tasks{margin:12px 20px 0; border-radius:22px; background:var(--surface); border:1px solid var(--line); overflow:hidden}
+  .task{display:flex; align-items:center; gap:12px; padding:13px 14px}
+  .task + .task{border-top:1px solid rgba(42,47,58,.75)}
+  .task .c{width:22px; height:22px; border-radius:50%; border:1.8px solid var(--dim); flex:none; display:flex; align-items:center; justify-content:center}
+  .task .c.done{background:var(--ok); border-color:var(--ok)}
+  .task .c.done:after{content:''; width:9px; height:5px; border-left:2px solid var(--ink); border-bottom:2px solid var(--ink); transform:rotate(-45deg) translate(1px,-1px)}
+  .task .tx{flex:1; min-width:0}
+  .task .tx b{display:block; font-size:13px; font-weight:700}
+  .task .tx span{display:block; font-size:10.5px; color:var(--muted); margin-top:3px}
+  .chip-s{font-size:10.5px; font-weight:700; padding:5px 10px; border-radius:999px; white-space:nowrap}
+  .chip-s.cy{color:var(--guide); background:rgba(88,196,192,.12); border:1px solid rgba(88,196,192,.35)}
+  .chip-s.am{color:var(--light); background:rgba(255,180,84,.10); border:1px solid rgba(255,180,84,.35)}
+  .home-note{margin:14px 22px 0; font-size:10.5px; color:var(--dim); line-height:1.6}
+
+  /* ============ 02 三分屏 ============ */
+  .bar{display:flex; align-items:center; gap:10px; padding:6px 20px 0}
+  .bar .back{width:30px; height:30px; border-radius:50%; background:var(--surface); border:1px solid var(--line); display:flex; align-items:center; justify-content:center}
+  .bar .back svg{width:14px; height:14px; stroke:var(--paper); fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+  .bar b{font-size:15.5px; font-weight:800; flex:1}
+  .tag-pill{font-size:10.5px; font-weight:800; color:var(--light); background:rgba(255,180,84,.10); border:1px solid rgba(255,180,84,.4); padding:5px 10px; border-radius:999px}
+  .locks{display:flex; gap:6px; padding:12px 20px 0; flex-wrap:wrap}
+  .lock{font-size:10px; color:var(--muted); background:var(--surface); border:1px solid var(--line); padding:5px 9px; border-radius:999px; white-space:nowrap}
+  .lock b{color:var(--paper); font-weight:700}
+  .panes{display:flex; gap:6px; margin:12px 20px 0; height:392px}
+  .pane{flex:1; border-radius:16px; position:relative; overflow:hidden; border:1.5px solid transparent}
+  .pane .sky{position:absolute; inset:0}
+  .pane .sun{position:absolute; width:34px; height:34px; border-radius:50%; left:50%; top:28%; transform:translateX(-50%); filter:blur(.3px)}
+  .pane .hill{position:absolute; left:-10%; right:-10%; top:52%; height:16%; border-radius:50% 50% 0 0; background:rgba(12,18,26,.72)}
+  .pane .ground{position:absolute; left:0; right:0; top:64%; bottom:0; background:linear-gradient(180deg,#1A222C,#0D1117)}
+  .pane .card{position:absolute; left:50%; top:42%; width:46px; height:74px; margin-left:-23px; border-radius:7px; box-shadow:0 8px 18px rgba(0,0,0,.35)}
+  .pane.a .sky{background:linear-gradient(180deg,#2A5064 0%,#6E93A8 56%,#C9CDD0 64%,#1A222C 65%)}
+  .pane.a .sun{background:#F4F1E8}
+  .pane.a .card{background:#F7F3EA}
+  .pane.b .sky{background:linear-gradient(180deg,#1C4470 0%,#4C86B8 56%,#BFDDF0 64%,#1A222C 65%)}
+  .pane.b .sun{background:#E3F0FA}
+  .pane.b .card{background:#EAF4FC}
+  .pane.c .sky{background:linear-gradient(180deg,#7A3E1E 0%,#D9833E 56%,#F8CE93 64%,#1A222C 65%)}
+  .pane.c .sun{background:#FFE3B8}
+  .pane.c .card{background:#FFF0D6}
+  .pane .sim{position:absolute; top:8px; left:8px; font-size:9px; color:rgba(245,240,230,.85); background:rgba(11,12,16,.6); padding:3px 7px; border-radius:999px; backdrop-filter:blur(4px)}
+  .pane .lbl{position:absolute; left:8px; right:8px; bottom:8px; font-size:10px; font-weight:800; text-align:center; padding:6px 4px; border-radius:9px; background:rgba(11,12,16,.72); backdrop-filter:blur(4px)}
+  .pane.a{border-color:rgba(255,180,84,.85)}
+  .pane.a .lbl{color:var(--light)}
+  .pane.a .base{position:absolute; top:8px; right:8px; font-size:9px; font-weight:800; color:var(--ink); background:linear-gradient(140deg,#FFC46B,#F28C28); padding:3px 7px; border-radius:999px}
+  .pane.b .lbl{color:#BFE0F5}
+  .pane.c .lbl{color:#FFD9AC}
+  .slider-wrap{margin:16px 22px 0}
+  .slider-wrap .top{display:flex; justify-content:space-between; align-items:baseline}
+  .slider-wrap .top span{font-size:12px; color:var(--muted)}
+  .slider-wrap .top b{font-size:16px; font-weight:800; color:var(--paper)}
+  .track{position:relative; height:8px; border-radius:4px; margin-top:12px; background:linear-gradient(90deg,#4C86B8,#9AA1AF 50%,#E8913F)}
+  .track .knob{position:absolute; top:50%; left:84%; width:24px; height:24px; margin:-12px 0 0 -12px; border-radius:50%; background:var(--paper); border:4px solid var(--light); box-shadow:0 4px 12px rgba(0,0,0,.5)}
+  .ticks{display:flex; justify-content:space-between; margin-top:8px; font-size:10px; color:var(--dim)}
+  .ticks b{color:var(--muted); font-weight:600}
+  .lab-row{display:flex; gap:10px; align-items:center; margin:16px 22px 0}
+  .lab-row .sw{flex:1; display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted)}
+  .switch{width:38px; height:22px; border-radius:11px; background:var(--raised); border:1px solid var(--line); position:relative; flex:none}
+  .switch:after{content:''; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:var(--muted)}
+  .btn-paper{background:var(--paper); color:var(--ink); font-size:12.5px; font-weight:800; padding:11px 16px; border-radius:14px; white-space:nowrap}
+  .observe{margin:14px 20px 0; padding:14px 15px; border-radius:18px; background:rgba(88,196,192,.07); border:1px solid rgba(88,196,192,.28)}
+  .observe .h{font-size:10.5px; font-weight:800; color:var(--guide); letter-spacing:1px}
+  .observe p{font-size:12.5px; line-height:1.65; margin-top:6px; color:var(--paper)}
+  .observe p em{font-style:normal; color:var(--guide); font-weight:700}
+
+  /* ============ 03 AI 相机 ============ */
+  .cam-phone{position:relative; background:#06070A}
+  .vf{position:absolute; inset:0; overflow:hidden}
+  .vf .sky{position:absolute; inset:0; background:linear-gradient(180deg,#0B2230 0%,#1D4A56 30%,#B96A35 50%,#F0A24A 60%,#F7CD86 66%,#1A1F27 72%,#0A0D12 100%)}
+  .vf .sunglow{position:absolute; left:20px; top:250px; width:170px; height:170px; border-radius:50%; background:radial-gradient(circle, rgba(255,180,84,.34), transparent 68%)}
+  .vf .sun{position:absolute; left:56px; top:300px; width:62px; height:62px; border-radius:50%; background:radial-gradient(circle at 38% 34%, #FFF0D2, #FFC46B 48%, #F28C28)}
+  .vf .hill{position:absolute; left:-8%; right:-8%; top:552px; height:90px; background:#1B2A33; border-radius:50% 50% 0 0; opacity:.92}
+  .vf .sea{position:absolute; left:0; right:0; top:560px; height:44px; background:rgba(232,149,74,.22)}
+  .vf .ground{position:absolute; left:0; right:0; top:596px; bottom:0; background:linear-gradient(180deg,#18202A,#08090C)}
+  .vf .person-head{position:absolute; left:158px; top:572px; width:42px; height:42px; border-radius:50%; background:#05060A}
+  .vf .person-body{position:absolute; left:126px; top:614px; width:106px; height:210px; background:#05060A; border-radius:42px 42px 10px 10px}
+  .vf .grid{position:absolute; inset:0}
+  .vf .grid i{position:absolute; background:rgba(245,240,230,.30)}
+  .vf .grid .v1{left:33.33%; top:0; bottom:0; width:1px}
+  .vf .grid .v2{left:66.66%; top:0; bottom:0; width:1px}
+  .vf .grid .h1{top:34.4%; left:0; right:0; height:1px}
+  .vf .grid .h2{top:65.6%; left:0; right:0; height:1px}
+  .vf svg.guides{position:absolute; inset:0; width:100%; height:100%}
+  .cam-top{position:absolute; top:0; left:0; right:0; z-index:6}
+  .cam-pills{display:flex; justify-content:space-between; align-items:center; padding:4px 20px 0}
+  .pill-dark{font-size:11px; font-weight:700; color:var(--paper); background:rgba(11,12,16,.62); border:1px solid rgba(245,240,230,.14); padding:6px 11px; border-radius:999px; display:flex; align-items:center; gap:6px; backdrop-filter:blur(6px)}
+  .pill-dark .dot{width:6px; height:6px; border-radius:50%; background:var(--guide); box-shadow:0 0 8px var(--guide)}
+  .cam-right{display:flex; gap:8px}
+  .ico-btn{width:32px; height:32px; border-radius:50%; background:rgba(11,12,16,.62); border:1px solid rgba(245,240,230,.14); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:var(--paper); backdrop-filter:blur(6px)}
+  .light-chip{position:absolute; left:22px; top:150px; z-index:6; font-size:11.5px; font-weight:700; color:var(--light); background:rgba(11,12,16,.74); border:1px solid rgba(255,180,84,.5); padding:7px 12px; border-radius:999px; backdrop-filter:blur(6px); display:flex; align-items:center; gap:6px}
+  .light-chip i{display:block; width:8px; height:8px; border-radius:50%; background:var(--light); box-shadow:0 0 8px rgba(255,180,84,.8)}
+  .target-lbl{position:absolute; left:222px; top:252px; z-index:6; font-size:10.5px; font-weight:800; color:var(--guide); text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  .cam-bottom{position:absolute; left:0; right:0; bottom:0; z-index:8; padding:0 18px 26px; background:linear-gradient(180deg, rgba(6,7,10,0), rgba(6,7,10,.88) 26%, rgba(6,7,10,.98) 60%)}
+  .hint{display:flex; align-items:center; gap:10px; background:rgba(9,11,15,.9); border:1px solid rgba(88,196,192,.6); border-radius:18px; padding:11px 12px 11px 15px; backdrop-filter:blur(8px); box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .hint .tx{flex:1; min-width:0}
+  .hint .tx b{display:block; font-size:13.5px; font-weight:800; letter-spacing:.2px}
+  .hint .tx span{display:block; font-size:10.5px; color:var(--guide); margin-top:4px}
+  .hint .go{background:var(--guide); color:var(--ink); font-size:12.5px; font-weight:800; padding:9px 12px; border-radius:12px; white-space:nowrap}
+  .lens{display:flex; justify-content:center; align-items:center; gap:20px; margin-top:12px; font-size:12.5px; font-weight:700; color:rgba(245,240,230,.72)}
+  .lens .on{background:rgba(245,240,230,.94); color:var(--ink); padding:5px 15px; border-radius:999px; font-weight:800; font-size:12.5px}
+  .shutter-row{display:flex; align-items:center; justify-content:space-between; margin-top:12px}
+  .side-pill{font-size:10.5px; font-weight:700; color:rgba(245,240,230,.85); background:rgba(11,12,16,.7); border:1px solid var(--line); padding:6px 10px; border-radius:999px; width:88px; text-align:center}
+  .shutter{width:68px; height:68px; border-radius:50%; position:relative; display:flex; align-items:center; justify-content:center}
+  .shutter .ring{position:absolute; inset:0; border-radius:50%; background:conic-gradient(#6FCF97 0 86%, #2A2F3A 86% 100%); -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask:radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px))}
+  .shutter .inner{width:48px; height:48px; border-radius:50%; background:var(--paper)}
+  .ready{width:110px; text-align:left}
+  .ready b{display:block; font-size:14px; font-weight:800; color:var(--ok)}
+  .ready span{display:block; font-size:10px; color:rgba(245,240,230,.65); margin-top:2px}
+  .hide-guide{position:absolute; right:20px; top:96px; z-index:6; font-size:10px; color:rgba(245,240,230,.75); background:rgba(11,12,16,.55); padding:5px 9px; border-radius:999px; border:1px solid rgba(245,240,230,.12)}
+
+  /* ============ 04 练习点评 ============ */
+  .pr-head{padding:8px 22px 0; display:flex; justify-content:space-between; align-items:flex-end}
+  .pr-head .k{font-size:11px; color:var(--muted); letter-spacing:1.5px}
+  .pr-head h2{font-size:23px; font-weight:900; margin-top:4px}
+  .pr-head .add{font-size:11.5px; font-weight:800; color:var(--guide); border:1px solid rgba(88,196,192,.4); background:rgba(88,196,192,.08); padding:7px 12px; border-radius:999px}
+  .pr-meta{display:flex; gap:8px; padding:10px 22px 0; font-size:10.5px; color:var(--muted); align-items:center}
+  .pr-meta i{font-style:normal; width:3px; height:3px; border-radius:50%; background:var(--dim)}
+  .filters{display:flex; gap:7px; padding:12px 20px 0; overflow:hidden}
+  .f{font-size:11px; padding:6px 12px; border-radius:999px; background:var(--surface); border:1px solid var(--line); color:var(--muted); white-space:nowrap}
+  .f.on{background:var(--paper); color:var(--ink); border-color:transparent; font-weight:800}
+  .shots{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; padding:12px 20px 0}
+  .shot{height:92px; border-radius:13px; position:relative; overflow:hidden; border:1px solid rgba(45,50,62,.9)}
+  .shot .cup{position:absolute; left:50%; top:52%; width:34px; height:30px; margin-left:-17px; border-radius:6px 6px 12px 12px; background:#F5F0E6; opacity:.92}
+  .shot .saucer{position:absolute; left:50%; top:82%; width:52px; height:5px; margin-left:-26px; border-radius:50%; background:rgba(245,240,230,.55)}
+  .shot .sc{position:absolute; right:6px; bottom:6px; font-size:9.5px; font-weight:800; color:var(--ink); background:var(--light); padding:2px 6px; border-radius:999px}
+  .shot .tg{position:absolute; left:6px; top:6px; font-size:8.5px; color:rgba(245,240,230,.9); background:rgba(11,12,16,.55); padding:2px 6px; border-radius:999px}
+  .shot.s1{background:linear-gradient(150deg,#3A2A1C,#6B4423 55%,#1A1D24)}
+  .shot.s2{background:linear-gradient(150deg,#1F3A4A,#3C6E7C 55%,#151A21)}
+  .shot.s3{background:linear-gradient(150deg,#4B2A36,#8A4B54 55%,#1A1B22)}
+  .shot.s4{background:linear-gradient(150deg,#2E3B2A,#5D7350 55%,#151A21)}
+  .shot.s5{background:linear-gradient(150deg,#2B3142,#56618A 55%,#141822)}
+  .shot.s6{background:linear-gradient(150deg,#3F2F1B,#8A6A3B 55%,#171A20)}
+  .shot.sel{outline:2px solid var(--guide); outline-offset:-2px}
+  .shot.sel:after{content:'选'; position:absolute; left:6px; bottom:6px; width:18px; height:18px; border-radius:50%; background:var(--guide); color:var(--ink); font-size:10px; font-weight:900; display:flex; align-items:center; justify-content:center}
+  .crit{margin:14px 18px 0; border-radius:22px; background:var(--surface); border:1px solid var(--line); padding:14px 15px 13px}
+  .crit .ch{display:flex; justify-content:space-between; align-items:center}
+  .crit .ch b{font-size:13px; font-weight:800}
+  .crit .model{font-size:9.5px; color:var(--guide); border:1px solid rgba(88,196,192,.35); background:rgba(88,196,192,.08); padding:3px 7px; border-radius:999px; font-weight:700}
+  .crit .score{display:flex; align-items:center; gap:12px; margin-top:8px}
+  .crit .score .num{font-size:40px; font-weight:900; color:var(--light); line-height:1; letter-spacing:-1px}
+  .crit .score .num small{font-size:11px; color:var(--muted); font-weight:600; letter-spacing:0; margin-left:2px}
+  .crit .score .gr{flex:1}
+  .crit .score .gr b{display:block; font-size:13px; font-weight:800; color:var(--ok)}
+  .crit .score .gr span{display:block; font-size:9.5px; color:var(--muted); margin-top:3px}
+  .dims{display:grid; grid-template-columns:1fr 1fr; gap:7px 14px; margin-top:11px}
+  .dim .r{display:flex; justify-content:space-between; font-size:10px; color:var(--muted)}
+  .dim .r b{color:var(--paper); font-weight:700}
+  .dim .b{height:4px; border-radius:2px; background:rgba(245,240,230,.1); margin-top:4px; overflow:hidden}
+  .dim .b i{display:block; height:100%; border-radius:2px; background:linear-gradient(90deg,#58C4C0,#8ADAD6)}
+  .dim.hi .b i{background:linear-gradient(90deg,#FFC46B,#F28C28)}
+  .good{margin-top:11px; padding-top:10px; border-top:1px solid rgba(42,47,58,.8); font-size:11px; color:#CFCBC0; line-height:1.7}
+  .good b{color:var(--ok); font-weight:700}
+  .fix{margin-top:9px; padding:10px 11px; border-radius:14px; background:rgba(88,196,192,.06); border-left:3px solid var(--guide)}
+  .fix .p{font-size:11.5px; font-weight:800}
+  .fix .p span{color:var(--warn); font-weight:800; margin-right:4px}
+  .fix .a{font-size:11px; color:var(--muted); line-height:1.6; margin-top:4px}
+  .fix .a b{color:var(--paper); font-weight:700}
+  .fix .l{font-size:10.5px; color:var(--guide); font-weight:700; margin-top:6px}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<div class="page-head">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 512 512" aria-hidden="true">
+      <rect width="512" height="512" rx="116" fill="#12151B"/>
+      <rect x="112" y="148" width="288" height="216" rx="30" fill="none" stroke="#F5F0E6" stroke-width="14"/>
+      <g stroke="#F5F0E6" stroke-width="5" opacity="0.26">
+        <line x1="208" y1="156" x2="208" y2="356"/><line x1="304" y1="156" x2="304" y2="356"/>
+        <line x1="120" y1="220" x2="392" y2="220"/><line x1="120" y1="292" x2="392" y2="292"/>
+      </g>
+      <g fill="none" stroke="#58C4C0" stroke-width="8" stroke-linecap="round">
+        <path d="M250 186 L250 166 L270 166"/><path d="M338 166 L358 166 L358 186"/>
+        <path d="M358 254 L358 274 L338 274"/><path d="M270 274 L250 274 L250 254"/>
+      </g>
+      <circle cx="304" cy="220" r="66" fill="#FFB454" opacity="0.18"/>
+      <circle cx="304" cy="220" r="32" fill="#FFB454"/>
+    </svg>
+    <div>
+      <h1>构影<span>GOUYING</span></h1>
+      <p>关键界面高保真稿 · 构图有章，光影有法</p>
+    </div>
+  </div>
+  <div class="meta">390 × 844 基准 · Material 3 · 深色优先<br>墨黑 #0E1014 / 光琥珀 #FFB454 / 指导青 #58C4C0</div>
+</div>
+
+<div class="stage">
+
+  <!-- ============ 01 首页 ============ -->
+  <div class="unit">
+    <div class="phone">
+      <div class="status">
+        <span>9:41</span>
+        <div class="right">
+          <div class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></div>
+          <span style="font-size:10px">5G</span>
+          <div class="bat"><i></i></div>
+        </div>
+      </div>
+
+      <div class="home-head">
+        <div>
+          <div class="k">构影 · 学习首页</div>
+          <h2>今天，练哪一张？</h2>
+        </div>
+        <div class="lvl">Lv.2 入门</div>
+      </div>
+
+      <div class="cont">
+        <div class="tag">继续学习 · 专业模式实验室</div>
+        <h3>白平衡：一张照片的情绪温度</h3>
+        <div class="bar"><i></i></div>
+        <div class="foot">
+          <span>讲解卡 2 / 4 · 下一步：三分屏实验</span>
+          <span class="btn-amber">继续</span>
+        </div>
+      </div>
+
+      <div class="sec"><b>7 天入门路径</b><span>全部课程 →</span></div>
+      <div class="days">
+        <div class="day done"><i>✓</i>D1</div>
+        <div class="day done"><i>✓</i>D2</div>
+        <div class="day now"><i>3</i>白平衡</div>
+        <div class="day"><i>4</i>D4</div>
+        <div class="day"><i>5</i>D5</div>
+        <div class="day"><i>6</i>D6</div>
+        <div class="day"><i>7</i>D7</div>
+      </div>
+
+      <div class="sec" style="margin-top:18px"><b>今日任务</b><span>已完成 1 / 3</span></div>
+      <div class="tasks">
+        <div class="task">
+          <div class="c done"></div>
+          <div class="tx"><b>学完「ISO：噪点与亮度的交易」</b><span>通关：保存一张 ISO 三分屏实验卡</span></div>
+          <span class="chip-s am">已完成</span>
+        </div>
+        <div class="task">
+          <div class="c"></div>
+          <div class="tx"><b>完成「白平衡」三分屏实验</b><span>只改 WB，快门 / ISO / 对焦全部锁定</span></div>
+          <span class="chip-s cy">去实验</span>
+        </div>
+        <div class="task">
+          <div class="c"></div>
+          <div class="tx"><b>拍 3 张不同色温的照片</b><span>存进练习文件夹「窗边的杯子」</span></div>
+          <span class="chip-s am">去拍摄</span>
+        </div>
+      </div>
+
+      <div class="home-note">你的进度、练习与点评只保存在这台手机上；飞行模式也能学、能拍、能按离线基础分点评。</div>
+
+      <div class="nav">
+        <div class="item on">
+          <svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/></svg>首页
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>课程
+        </div>
+        <div class="cam"><div></div></div>
+        <div class="item">
+          <svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h3l2 2h5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg>练习
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>我的
+        </div>
+      </div>
+    </div>
+    <div class="caption"><i>01</i><b>首页 · 学习路径与今日任务</b><span>继续学习 / 7 天路径 / 每日练习</span></div>
+  </div>
+
+  <!-- ============ 02 三分屏 ============ -->
+  <div class="unit">
+    <div class="phone">
+      <div class="status">
+        <span>9:41</span>
+        <div class="right">
+          <div class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></div>
+          <span style="font-size:10px">5G</span>
+          <div class="bat"><i></i></div>
+        </div>
+      </div>
+
+      <div class="bar">
+        <div class="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div>
+        <b>白平衡 · 三分屏实验</b>
+        <span class="tag-pill">只改 WB</span>
+      </div>
+
+      <div class="locks">
+        <span class="lock">快门 <b>1/125</b> · 锁定</span>
+        <span class="lock">ISO <b>100</b> · 锁定</span>
+        <span class="lock">对焦 <b>AF</b> · 锁定</span>
+        <span class="lock">EV <b>0</b> · 锁定</span>
+      </div>
+
+      <div class="panes">
+        <div class="pane a">
+          <div class="sky"></div><div class="sun"></div><div class="hill"></div><div class="ground"></div><div class="card"></div>
+          <div class="sim">模拟</div><div class="base">基准</div>
+          <div class="lbl">5500K · 标准</div>
+        </div>
+        <div class="pane b">
+          <div class="sky"></div><div class="sun"></div><div class="hill"></div><div class="ground"></div><div class="card"></div>
+          <div class="sim">模拟</div>
+          <div class="lbl">3200K · 偏冷</div>
+        </div>
+        <div class="pane c">
+          <div class="sky"></div><div class="sun"></div><div class="hill"></div><div class="ground"></div><div class="card"></div>
+          <div class="sim">模拟</div>
+          <div class="lbl">8000K · 偏暖</div>
+        </div>
+      </div>
+
+      <div class="slider-wrap">
+        <div class="top"><span>变量滑条 · 色温</span><b>8000K</b></div>
+        <div class="track"><div class="knob"></div></div>
+        <div class="ticks"><span>冷 3200K</span><b>标准 5500K</b><span>暖 8000K</span></div>
+      </div>
+
+      <div class="lab-row">
+        <div class="sw"><div class="switch"></div>实时对比（实拍三连拍）</div>
+        <div class="btn-paper">保存实验卡</div>
+      </div>
+
+      <div class="observe">
+        <div class="h">观察一下</div>
+        <p>哪一格里的白纸最接近你眼睛看到的白？<br><em>口诀：白平衡，就是告诉手机「现在的光是什么颜色」。</em></p>
+      </div>
+    </div>
+    <div class="caption"><i>02</i><b>三分屏实验台 · 控制变量</b><span>同源同帧 / 锁定其他参数 / 模拟与实时如实标注</span></div>
+  </div>
+
+  <!-- ============ 03 AI 相机 ============ -->
+  <div class="unit">
+    <div class="phone cam-phone">
+      <div class="vf">
+        <div class="sky"></div>
+        <div class="sunglow"></div>
+        <div class="sun"></div>
+        <div class="hill"></div>
+        <div class="sea"></div>
+        <div class="ground"></div>
+        <div class="person-body"></div>
+        <div class="person-head"></div>
+        <div class="grid"><i class="v1"></i><i class="v2"></i><i class="h1"></i><i class="h2"></i></div>
+        <!-- 指导图形 -->
+        <svg class="guides" viewBox="0 0 390 844" aria-hidden="true">
+          <!-- 主体角标 -->
+          <g fill="none" stroke="#58C4C0" stroke-width="2.6" stroke-linecap="round">
+            <path d="M122 630 L122 618 L136 618"/>
+            <path d="M226 618 L240 618 L240 630"/>
+            <path d="M240 804 L240 816 L226 816"/>
+            <path d="M136 816 L122 816 L122 804"/>
+          </g>
+          <!-- 目标框（右上三分点） -->
+          <rect x="216" y="352" width="72" height="168" rx="8" fill="rgba(88,196,192,.07)" stroke="#58C4C0" stroke-width="2.2" stroke-dasharray="7 6"/>
+          <!-- 构图箭头 -->
+          <line x1="196" y1="640" x2="228" y2="548" stroke="#58C4C0" stroke-width="4.2" stroke-linecap="round"/>
+          <polygon points="230,540 214,556 232,562" fill="#58C4C0"/>
+          <!-- 主光方向：太阳图标 + 虚线 -->
+          <g stroke="#FFB454" stroke-width="2.4" stroke-linecap="round">
+            <line x1="86" y1="331" x2="96" y2="326"/>
+            <line x1="88" y1="352" x2="100" y2="352"/>
+            <line x1="84" y1="312" x2="92" y2="318"/>
+          </g>
+          <polyline points="106,336 150,520 164,600" fill="none" stroke="#FFB454" stroke-width="2.4" stroke-dasharray="6 7" stroke-linecap="round"/>
+          <polygon points="167,610 156,598 168,594" fill="#FFB454"/>
+        </svg>
+      </div>
+
+      <div class="cam-top">
+        <div class="status" style="padding-top:12px">
+          <span>9:41</span>
+          <div class="right">
+            <div class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></div>
+            <span style="font-size:10px">5G</span>
+            <div class="bat"><i></i></div>
+          </div>
+        </div>
+        <div class="cam-pills">
+          <div class="pill-dark"><span class="dot"></span>AI 指导中 · 只在本机</div>
+          <div class="cam-right">
+            <div class="ico-btn">4:3</div>
+            <div class="ico-btn">⋯</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="light-chip"><i></i>主光来自左侧</div>
+      <div class="hide-guide">隐藏指导</div>
+      <div class="target-lbl">目标 · 右上三分点</div>
+
+      <div class="cam-bottom">
+        <div class="hint">
+          <div class="tx">
+            <b>往右移，让主体落右上三分点</b>
+            <span>点「切 2x」人物更突出，背景更干净</span>
+          </div>
+          <div class="go">切 2x</div>
+        </div>
+        <div class="lens"><span>0.6x</span><span class="on">1x</span><span>2x</span></div>
+        <div class="shutter-row">
+          <div class="side-pill">人像模式</div>
+          <div class="shutter"><div class="ring"></div><div class="inner"></div></div>
+          <div class="ready"><b>可以拍</b><span>准备度 86 · 光线 82</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><i>03</i><b>AI 相机 · 实时指导层</b><span>构图箭头 / 主光方向 / 准备度 / 一键执行</span></div>
+  </div>
+
+  <!-- ============ 04 练习点评 ============ -->
+  <div class="unit">
+    <div class="phone">
+      <div class="status">
+        <span>9:41</span>
+        <div class="right">
+          <div class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></div>
+          <span style="font-size:10px">5G</span>
+          <div class="bat"><i></i></div>
+        </div>
+      </div>
+
+      <div class="pr-head">
+        <div>
+          <div class="k">练习 · 同一事物，反复拍</div>
+          <h2>楼下的咖啡杯</h2>
+        </div>
+        <div class="add">＋ 新建练习</div>
+      </div>
+      <div class="pr-meta">6 张 <i></i> 平均 79 分 <i></i> 白平衡 × 4 <i></i> 最近 2 小时前</div>
+
+      <div class="filters">
+        <span class="f on">全部</span><span class="f">基准</span><span class="f">白平衡</span><span class="f">光线</span><span class="f">构图</span>
+      </div>
+
+      <div class="shots">
+        <div class="shot s1"><div class="cup"></div><div class="saucer"></div><span class="sc">82</span><span class="tg">5500K</span></div>
+        <div class="shot s2"><div class="cup"></div><div class="saucer"></div><span class="sc" style="background:#58C4C0">76</span><span class="tg">3200K</span></div>
+        <div class="shot s3 sel"><div class="cup"></div><div class="saucer"></div><span class="sc">85</span><span class="tg">8000K</span></div>
+        <div class="shot s4"><div class="cup"></div><div class="saucer"></div><span class="sc" style="background:#58C4C0">72</span><span class="tg">2x</span></div>
+        <div class="shot s5"><div class="cup"></div><div class="saucer"></div><span class="sc" style="background:#58C4C0">78</span><span class="tg">侧光</span></div>
+        <div class="shot s6"><div class="cup"></div><div class="saucer"></div><span class="sc" style="background:#58C4C0">80</span><span class="tg">修后 1</span></div>
+      </div>
+
+      <div class="crit">
+        <div class="ch">
+          <b>AI 老法师点评</b>
+          <span class="model">通义千问 · qwen-vl</span>
+        </div>
+        <div class="score">
+          <div class="num">82<small>/100</small></div>
+          <div class="gr">
+            <b>优秀</b>
+            <span>离线基础分 71 · 云端点评 82 · 已按静物微调权重</span>
+          </div>
+        </div>
+        <div class="dims">
+          <div class="dim hi"><div class="r"><span>构图</span><b>88</b></div><div class="b"><i style="width:88%"></i></div></div>
+          <div class="dim"><div class="r"><span>光线</span><b>80</b></div><div class="b"><i style="width:80%"></i></div></div>
+          <div class="dim hi"><div class="r"><span>色彩与影调</span><b>85</b></div><div class="b"><i style="width:85%"></i></div></div>
+          <div class="dim"><div class="r"><span>对焦与清晰</span><b>84</b></div><div class="b"><i style="width:84%"></i></div></div>
+          <div class="dim"><div class="r"><span>主题与叙事</span><b>76</b></div><div class="b"><i style="width:76%"></i></div></div>
+          <div class="dim"><div class="r"><span>后期</span><b>74</b></div><div class="b"><i style="width:74%"></i></div></div>
+        </div>
+        <div class="good">
+          <b>✓</b> 侧逆光勾出了杯沿高光，质感比正光好很多<br>
+          <b>✓</b> 主体落在右下三分点，留白舒服，白平衡 8000K 的暖调很统一
+        </div>
+        <div class="fix">
+          <div class="p"><span>问题</span>背景招牌太抢戏，杯口有点被切到</div>
+          <div class="a"><b>怎么改：</b>右移半步换到纯色墙前，用 2x 压缩背景，镜头再低 5cm 让杯沿完整</div>
+          <div class="l">打开三分屏 · 辅助线课 →</div>
+        </div>
+      </div>
+
+      <div class="nav">
+        <div class="item">
+          <svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/></svg>首页
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>课程
+        </div>
+        <div class="cam"><div></div></div>
+        <div class="item on">
+          <svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h3l2 2h5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg>练习
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>我的
+        </div>
+      </div>
+    </div>
+    <div class="caption"><i>04</i><b>练习点评 · AI 老法师</b><span>主题文件夹 / 参数标签 / 六维评分 / 可执行改法</span></div>
+  </div>
+
+</div>
+</body>
+</html>
