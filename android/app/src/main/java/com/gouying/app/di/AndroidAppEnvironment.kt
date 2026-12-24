@@ -15,4 +15,7 @@ class AndroidAppEnvironment(private val context: Context) : AppEnvironment {
 
     override val isDebug: Boolean
         get() = (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+
+    override val androidContext: Context
+        get() = context.applicationContext ?: context
 }

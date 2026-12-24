@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  应用图标前景：取景框 + 三分网格 + 右上三分点光点 + 青色对焦角标 + 斜光束（tasks 2.1）。
+  源文件：design/brand/gouying-app-icon.svg（512 viewBox）。
+  108dp 画布内把 512 内容缩到 0.82，使外缘（含描边）落在中心 66dp 安全圆内：
+  最大半径 ≈ 175 × 0.82 × (108/512) ≈ 30.3dp < 33dp。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+
+    <group
+        android:pivotX="256"
+        android:pivotY="256"
+        android:scaleX="0.82"
+        android:scaleY="0.82">
+
+        <!-- 一束斜光 -->
+        <path android:pathData="M320,244 L398,352 L372,372 L304,256 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="320"
+                    android:startY="244"
+                    android:endX="398"
+                    android:endY="352"
+                    android:startColor="#99FFB454"
+                    android:endColor="#00FFB454" />
+            </aapt:attr>
+        </path>
+
+        <!-- 取景框（构） -->
+        <path
+            android:pathData="M142,148 H370 A30,30 0 0,1 400,178 V334 A30,30 0 0,1 370,364 H142 A30,30 0 0,1 112,334 V178 A30,30 0 0,1 142,148 Z"
+            android:strokeColor="#F5F0E6"
+            android:strokeWidth="14"
+            android:strokeLineJoin="round" />
+
+        <!-- 三分网格 -->
+        <path
+            android:pathData="M208,156 V356 M304,156 V356 M120,220 H392 M120,292 H392"
+            android:strokeColor="#42F5F0E6"
+            android:strokeWidth="5" />
+
+        <!-- 对焦角标（把主体放在右上三分点） -->
+        <path
+            android:pathData="M250,186 L250,166 L270,166 M338,166 L358,166 L358,186 M358,254 L358,274 L338,274 M270,274 L250,274 L250,254"
+            android:strokeColor="#58C4C0"
+            android:strokeWidth="8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+
+        <!-- 光晕 -->
+        <path android:pathData="M304,128 m-92,0 a92,92 0 1,0 184,0 a92,92 0 1,0 -184,0">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="304"
+                    android:centerY="220"
+                    android:gradientRadius="92"
+                    android:startColor="#B3FFC46B"
+                    android:centerColor="#47FFB454"
+                    android:endColor="#00FFB454" />
+            </aapt:attr>
+        </path>
+
+        <!-- 光点（影） -->
+        <path android:pathData="M304,188 m-32,0 a32,32 0 1,0 64,0 a32,32 0 1,0 -64,0">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="295"
+                    android:centerY="208"
+                    android:gradientRadius="40"
+                    android:startColor="#FFE9C6"
+                    android:centerColor="#FFB454"
+                    android:endColor="#F28C28" />
+            </aapt:attr>
+        </path>
+
+        <!-- 高光 -->
+        <path
+            android:pathData="M293,200.5 m-7.5,0 a7.5,7.5 0 1,0 15,0 a7.5,7.5 0 1,0 -15,0"
+            android:fillColor="#EBFFF6E4" />
+    </group>
+</vector>

@@ -46,8 +46,6 @@ android {
     lint {
         abortOnError = true
         warningsAsErrors = false
-        // 应用图标在 tasks 2.1 落地前暂不启用默认图标
-        disable += "MissingApplicationIcon"
     }
 }
 
@@ -70,8 +68,10 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.androidx.datastore.preferences)
 
     testImplementation(libs.junit)
+    testImplementation(libs.org.json)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
     testImplementation(libs.okhttp)

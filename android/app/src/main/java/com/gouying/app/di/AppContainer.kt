@@ -3,6 +3,15 @@ package com.gouying.app.di
 import com.gouying.app.ai.AiProvider
 import com.gouying.app.data.GouyingDatabase
 import com.gouying.app.data.SettingsStore
+import com.gouying.app.device.AndroidCameraCapabilityProbe
+import com.gouying.app.device.CameraCapabilityProbe
+import com.gouying.app.device.DataStoreDeviceSetupStore
+import com.gouying.app.device.DeviceCapabilityResolver
+import com.gouying.app.device.DeviceProfileCatalog
+import com.gouying.app.device.DeviceSetupStore
+import com.gouying.app.device.InMemoryDeviceSetupStore
+import com.gouying.app.device.LessonAvailabilityResolver
+import com.gouying.app.device.UnavailableCameraCapabilityProbe
 import com.gouying.app.vision.PerceptionEngine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,6 +30,12 @@ import kotlinx.coroutines.SupervisorJob
  * - [database]         → tasks 4.1（Room）
  * - [perceptionEngine] → tasks 12.2（MediaPipe / TFLite）
  * - [aiProvider]       → tasks 15.1（BYOK 多模态适配）
+ *
+ * 设备能力档案（tasks 3，真实实现）：
+ * - [deviceProfileCatalog]   一加 11 精编档案（assets/content/oneplus11.json）+ 通用档案匹配
+ * - [cameraCapabilityProbe]  运行时 Camera2 Characteristics 探测（JVM 环境回退「未探测」）
+ * - [deviceSetupStore]       首启识别 / 三问向导结果（DataStore；JVM 环境回退内存实现）
+ * - [deviceCapabilityResolver] / [lessonAvailabilityResolver] 合并与课时适配（无状态）
  */
 class AppContainer(
     val environment: AppEnvironment,
@@ -40,4 +55,36 @@ class AppContainer(
 
     /** 多模态大模型适配器（tasks 15.1 接入真实实现）。 */
     val aiProvider: AiProvider by lazy(LazyThreadSafetyMode.SYNCHRONIZED) { ScaffoldAiProvider }
+
+    /** 设备影像档案目录（tasks 3.1 / 3.2）：读取 assets/content/oneplus11.json，失败时回退通用档案。 */
+    val deviceProfileCatalog: DeviceProfileCatalog by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        val context = environment.androidContext
+        if (context != null) {
+            DeviceProfileCatalog.fromAssets { path ->
+                context.assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() }
+            }
+        } else {
+            DeviceProfileCatalog.empty()
+        }
+    }
+
+    /** 运行时相机能力探测（tasks 3.3）。 */
+    val cameraCapabilityProbe: CameraCapabilityProbe by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        environment.androidContext?.let { AndroidCameraCapabilityProbe(it) } ?: UnavailableCameraCapabilityProbe
+    }
+
+    /** 首启设备识别 / 三问向导结果（tasks 3.6，DataStore 文件 device_setup）。 */
+    val deviceSetupStore: DeviceSetupStore by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        environment.androidContext?.let { DataStoreDeviceSetupStore(it) } ?: InMemoryDeviceSetupStore()
+    }
+
+    /** 档案 + 探测合并（tasks 3.4，无状态）。 */
+    val deviceCapabilityResolver: DeviceCapabilityResolver by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        DeviceCapabilityResolver()
+    }
+
+    /** 课时适配（tasks 3.5，无状态）。 */
+    val lessonAvailabilityResolver: LessonAvailabilityResolver by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        LessonAvailabilityResolver()
+    }
 }

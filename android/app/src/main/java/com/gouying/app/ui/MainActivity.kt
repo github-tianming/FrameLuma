@@ -6,7 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.gouying.app.ui.theme.GouyingTheme
+import com.gouying.app.brand.GouyingTheme
 
 /** 唯一 Activity：全应用由 Compose 承载（tasks 1.1 / 1.4）。 */
 class MainActivity : ComponentActivity() {

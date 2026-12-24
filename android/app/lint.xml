@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!--
+      Android 12+ 启动画面要求图标为 288×288dp（windowSplashScreenAnimatedIcon），
+      超过 lint 默认的 200×200dp 上限；这是规范要求，不是误用。
+    -->
+    <issue id="VectorRaster">
+        <ignore path="src/main/res/drawable/splash_icon.xml" />
+    </issue>
+    <!--
+      tasks 2.1 明确要求自适应图标路径为 mipmap-anydpi-v26/ic_launcher.xml；
+      minSdk 29 下 -v26 限定冗余但保留约定路径，故仅忽略该目录的提示。
+    -->
+    <issue id="ObsoleteSdkInt">
+        <ignore path="src/main/res/mipmap-anydpi-v26" />
+    </issue>
+</lint>

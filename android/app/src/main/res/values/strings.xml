@@ -19,4 +19,65 @@
     <string name="practice_placeholder">主题文件夹、同题多拍与 AI 老法师点评将在 tasks 11 / 16 接入。</string>
     <string name="profile_title">我的</string>
     <string name="profile_placeholder">数据去向说明、BYOK Key 设置与清除全部数据将在 tasks 4 / 15 接入。</string>
+
+    <!-- 关于构影（tasks 2.4） -->
+    <string name="about_open">关于构影</string>
+    <string name="about_title">关于构影</string>
+    <string name="about_back">返回</string>
+    <string name="about_logo_description">构影主标志：取景框与右上三分点的琥珀色光点</string>
+    <string name="about_slogan">构图有章，光影有法</string>
+    <string name="about_subtitle">构影 GOUYING · 手机摄影 · AI 相机指导</string>
+    <string name="about_body_1">构影教手机小白用专业模式拍好照片：先操作，再原理，最后一句口诀；用三分屏实验台控制变量，把构图与光影练成肌肉记忆。</string>
+    <string name="about_body_2">实时指导全部在本机完成；无服务端、无账号、无埋点。学习进度、练习照片与点评只保存在这台手机上；云端点评由你主动发起，用你自己的 Key 直连大模型。</string>
+    <string name="about_body_3">课程按一加 11 官方可核实的影像规格编排，其他机型自动降级为通用课程；不包含任何联名商标或红标元素。</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_logo_asset">品牌主标志源文件：assets/brand/gouying-logo.svg</string>
+
+    <!-- 设备能力档案与首启向导（tasks 3.5 / 3.6） -->
+    <string name="device_setup_title">设备识别</string>
+    <string name="device_setup_curated_headline">已为%1$s 编排课程</string>
+    <string name="device_setup_curated_body">已按官方规格编排专业模式、模式图鉴与光影课程，随时可在「我的 → 设备档案与能力」查看本机探测结果。</string>
+    <string name="device_setup_start">开始学习</string>
+    <string name="device_setup_cancel">取消</string>
+    <string name="device_setup_prev">上一题</string>
+    <string name="device_setup_progress">第 %1$d / %2$d 问</string>
+    <string name="device_setup_brand_question">你的手机是什么品牌？</string>
+    <string name="device_setup_pro_mode_question">你的相机有专业模式吗？</string>
+    <string name="device_setup_telephoto_question">你的手机有 2x 镜头吗？</string>
+    <string name="device_setup_option_yes">有</string>
+    <string name="device_setup_option_no">没有</string>
+    <string name="device_setup_generic_headline">%1$s · 通用档案已生成</string>
+    <string name="device_setup_generic_summary">品牌：%1$s · 专业模式：%2$s · 2x 镜头：%3$s</string>
+    <string name="device_setup_generic_body">通用课程由本机探测结果补全：数值范围以运行时探测为准，缺能力项会给出替代方案。</string>
+    <string name="device_setup_generic_finish">完成并开始学习</string>
+    <string name="device_setup_restart">重新回答</string>
+    <string name="device_profile_entry">设备档案与能力</string>
+    <string name="device_rerun_setup_entry">重新运行设备自检</string>
+    <string name="device_profile_title">设备档案与能力</string>
+    <string name="device_profile_back">返回</string>
+    <string name="device_profile_probe_probed">本机参数：已探测</string>
+    <string name="device_profile_probe_failed">本机参数：未探测</string>
+    <string name="device_profile_probing">正在读取本机相机参数…</string>
+    <string name="device_profile_ranges">本机参数范围（运行时探测）</string>
+    <string name="device_profile_iso">ISO 范围</string>
+    <string name="device_profile_exposure">曝光时间范围</string>
+    <string name="device_profile_ev">曝光补偿范围</string>
+    <string name="device_profile_zoom">数码变焦</string>
+    <string name="device_profile_lenses">镜头等效焦距</string>
+    <string name="device_profile_lenses_empty">暂无镜头信息（未探测到后置摄像头）</string>
+    <string name="device_profile_modes">支持的特色模式</string>
+    <string name="device_profile_modes_empty">暂无特色模式信息</string>
+    <string name="device_profile_capabilities">能力概览</string>
+    <string name="device_profile_supports">支持</string>
+    <string name="device_profile_not_supports">不支持</string>
+    <string name="device_profile_cap_raw">RAW</string>
+    <string name="device_profile_cap_pro_mode">专业模式</string>
+    <string name="device_profile_cap_manual_exposure">手动曝光参数</string>
+    <string name="device_profile_cap_long_exposure">长曝光</string>
+    <string name="device_profile_cap_ultra_wide">超广角</string>
+    <string name="device_profile_cap_telephoto">2x 长焦</string>
+    <string name="device_profile_cap_flash">闪光灯</string>
+    <string name="device_profile_lessons">课程适配</string>
+    <string name="device_profile_lesson_full">本机完整可用</string>
+    <string name="device_profile_unverified">未验证</string>
 </resources>

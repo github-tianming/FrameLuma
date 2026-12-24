@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  应用图标背景：墨黑到暖黑的渐变 + 右上偏中的暖色环境光（tasks 2.1）。
+  源文件：design/brand/gouying-app-icon.svg 的底图层。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+
+    <path android:pathData="M0,0 H512 V512 H0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="512"
+                android:endY="512"
+                android:startColor="#1B1F28"
+                android:centerColor="#0E1014"
+                android:endColor="#08090C" />
+        </aapt:attr>
+    </path>
+
+    <path android:pathData="M0,0 H512 V512 H0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="317"
+                android:centerY="205"
+                android:gradientRadius="317"
+                android:startColor="#66F28C28"
+                android:centerColor="#1FF28C28"
+                android:endColor="#00F28C28" />
+        </aapt:attr>
+    </path>
+</vector>

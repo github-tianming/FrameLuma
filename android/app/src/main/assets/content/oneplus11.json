@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "id": "oneplus11",
+  "curated": true,
+  "brand": "一加",
+  "manufacturer": "OnePlus",
+  "marketingName": "一加 11",
+  "tagline": "一加 11 · 精编课程已适配",
+  "modelCodes": ["PHB110", "CPH2447", "CPH2449", "CPH2451"],
+  "deviceCodes": ["OP591BL1"],
+  "sources": {
+    "official_specs": {
+      "label": "一加 11 官方规格页（OnePlus 11 5G Specs）",
+      "url": "https://www.oneplus.com/lt/11/specs",
+      "verified": true
+    },
+    "wikipedia": {
+      "label": "OnePlus 11 维基百科（传感器、镜头、变焦、视频帧率、系统升级）",
+      "url": "https://en.wikipedia.org/wiki/OnePlus_11",
+      "verified": true
+    },
+    "feature_list": {
+      "label": "一加 11 后置功能清单",
+      "url": "http://www.d.nez.cn/shouji/post/12968.html",
+      "verified": true
+    },
+    "fonearena": {
+      "label": "FoneArena：OnePlus 11 影像系统（XPAN 65:24、TurboRAW HDR、13 通道多光谱）",
+      "url": "https://www.fonearena.com/blog?p=385433",
+      "verified": true
+    },
+    "qq_news": {
+      "label": "腾讯新闻 / 手机中国：一加 11 影像介绍（IMX890 + IMX581 + IMX709、3.5cm 微距）",
+      "url": "https://new.qq.com/rain/a/20230303A00V1Q00",
+      "verified": true
+    },
+    "smzdm_review": {
+      "label": "什么值得买：一加 11 拍照体验（专业模式、RAW / RAW+、长曝光、移轴、XPAN）",
+      "url": "https://post.smzdm.com/p/a0qxlo08/",
+      "verified": true
+    }
+  },
+  "chipset": {
+    "value": "骁龙 8 Gen 2；RAM 8 / 12 / 16GB（以实际机型为准）",
+    "source": "official_specs"
+  },
+  "system": {
+    "launch": "国行首发 ColorOS 13（Android 13）",
+    "maxSupported": "官方支持升级至 ColorOS 16（Android 16）",
+    "source": "wikipedia"
+  },
+  "lenses": [
+    {
+      "id": "main",
+      "role": "MAIN",
+      "roleLabel": "主摄",
+      "sensor": "索尼 IMX890",
+      "megapixels": 50,
+      "sensorSize": "1/1.56\"",
+      "pixelSizeMicrons": 1.0,
+      "aperture": 1.8,
+      "focalLengthEquivalentMm": 24,
+      "focalLengthEquivalentRangeMm": null,
+      "focalLengthLabel": "24mm",
+      "focalLengthVerified": true,
+      "fieldOfViewDegrees": 84,
+      "lensElements": "6P",
+      "hasOis": true,
+      "hasAutofocus": true,
+      "autofocusType": "PDAF",
+      "sensorType": "RGB",
+      "opticalZoom": 1,
+      "zoomType": "FIXED",
+      "supportsHighRes": true,
+      "macroMinDistanceCm": null,
+      "source": "official_specs",
+      "note": "支持 5000 万高像素模式"
+    },
+    {
+      "id": "ultra_wide",
+      "role": "ULTRA_WIDE",
+      "roleLabel": "超广角",
+      "sensor": "索尼 IMX581",
+      "megapixels": 48,
+      "sensorSize": "1/2\"",
+      "pixelSizeMicrons": null,
+      "aperture": 2.2,
+      "focalLengthEquivalentMm": 14,
+      "focalLengthEquivalentRangeMm": null,
+      "focalLengthLabel": "约 14mm（官方未直接标注，由 115° 视场角换算）",
+      "focalLengthVerified": false,
+      "fieldOfViewDegrees": 115,
+      "lensElements": "6P",
+      "hasOis": null,
+      "hasAutofocus": true,
+      "autofocusType": null,
+      "sensorType": "RGB",
+      "opticalZoom": 1,
+      "zoomType": "FIXED",
+      "supportsHighRes": false,
+      "macroMinDistanceCm": 3.5,
+      "source": "official_specs",
+      "note": "支持 3.5cm 微距"
+    },
+    {
+      "id": "telephoto",
+      "role": "TELEPHOTO",
+      "roleLabel": "人像长焦",
+      "sensor": "索尼 IMX709",
+      "megapixels": 32,
+      "sensorSize": "1/2.74\"",
+      "pixelSizeMicrons": null,
+      "aperture": 2.0,
+      "focalLengthEquivalentMm": null,
+      "focalLengthEquivalentRangeMm": [46, 48],
+      "focalLengthLabel": "约 46–48mm（2 倍光学变焦）",
+      "focalLengthVerified": true,
+      "fieldOfViewDegrees": 49,
+      "lensElements": "6P",
+      "hasOis": null,
+      "hasAutofocus": true,
+      "autofocusType": null,
+      "sensorType": "RGBW",
+      "opticalZoom": 2,
+      "zoomType": "OPTICAL",
+      "supportsHighRes": false,
+      "macroMinDistanceCm": null,
+      "source": "wikipedia",
+      "note": "2 倍光学变焦人像镜头"
+    }
+  ],
+  "zoom": {
+    "opticalZoom": 2,
+    "maxDigitalZoom": 20,
+    "source": "official_specs"
+  },
+  "video": {
+    "recording": [
+      { "resolution": "8K", "fps": [24], "source": "official_specs" },
+      { "resolution": "4K", "fps": [30, 60], "source": "official_specs" },
+      { "resolution": "1080p", "fps": [30, 60], "source": "official_specs" },
+      { "resolution": "720p", "fps": [30, 60], "source": "official_specs" }
+    ],
+    "slowMotion": [
+      { "resolution": "1080p", "fps": [240], "source": "official_specs" },
+      { "resolution": "720p", "fps": [240, 480], "source": "official_specs" }
+    ],
+    "movieMode": [
+      { "resolution": "4K", "fps": [30], "source": "official_specs" }
+    ],
+    "timeLapse": [
+      { "resolution": "4K", "fps": [30], "source": "official_specs" },
+      { "resolution": "1080p", "fps": [30], "source": "official_specs" }
+    ],
+    "multiView": [
+      { "resolution": "1080p", "fps": [30], "source": "official_specs" }
+    ],
+    "stabilization": "EIS / OIS",
+    "source": "official_specs"
+  },
+  "modes": [
+    { "id": "photo", "label": "照片", "source": "feature_list" },
+    { "id": "video", "label": "视频", "source": "feature_list" },
+    { "id": "night", "label": "夜景", "source": "feature_list" },
+    { "id": "pro", "label": "专业", "source": "feature_list" },
+    { "id": "panorama", "label": "全景", "source": "feature_list" },
+    { "id": "portrait", "label": "人像", "source": "feature_list" },
+    { "id": "time_lapse", "label": "延时摄影", "source": "feature_list" },
+    { "id": "slow_motion", "label": "慢动作", "source": "feature_list" },
+    { "id": "text", "label": "超级文本", "source": "feature_list" },
+    { "id": "movie", "label": "电影", "source": "feature_list" },
+    { "id": "long_exposure", "label": "长曝光", "source": "feature_list" },
+    { "id": "multi_view", "label": "多景录像", "source": "feature_list" },
+    { "id": "tilt_shift", "label": "移轴", "source": "feature_list" },
+    { "id": "xpan", "label": "XPAN", "source": "feature_list" },
+    { "id": "scan", "label": "扫一扫", "source": "feature_list" },
+    { "id": "sticker", "label": "萌拍", "source": "feature_list" },
+    { "id": "id_photo", "label": "AI 证件照", "source": "feature_list" },
+    { "id": "macro", "label": "自动微距", "source": "feature_list" }
+  ],
+  "features": [
+    { "id": "raw", "label": "RAW / RAW+", "source": "smzdm_review" },
+    { "id": "high_res", "label": "5000 万高像素模式", "source": "official_specs" },
+    { "id": "xpan_style", "label": "XPAN 65:24（黑白 / 彩色两种格调）", "source": "fonearena" },
+    { "id": "long_exposure", "label": "长曝光", "source": "feature_list" },
+    { "id": "tilt_shift", "label": "移轴", "source": "smzdm_review" },
+    { "id": "macro_3_5cm", "label": "3.5cm 微距", "source": "qq_news" },
+    { "id": "multispectral_13ch", "label": "13 通道多光谱传感器", "source": "fonearena" },
+    { "id": "hasselblad_natural_color", "label": "哈苏自然色彩", "source": "fonearena" },
+    { "id": "turboraw_hdr", "label": "TurboRAW HDR", "source": "fonearena" },
+    { "id": "ten_bit_color", "label": "10-bit 色彩", "source": "fonearena" }
+  ],
+  "disputes": [
+    {
+      "field": "lenses[ultra_wide].fieldOfViewDegrees",
+      "adopted": "115°（官方规格）",
+      "rejected": "150°（部分评测）",
+      "reason": "官方规格为 115°，不采用部分评测文章中的 150° 说法",
+      "source": "official_specs"
+    },
+    {
+      "field": "lenses[telephoto].focalLengthEquivalent",
+      "adopted": "约 46–48mm（2 倍光学变焦）",
+      "rejected": "46mm（评测）/ 48mm（Wikipedia）",
+      "reason": "两处来源不一致，写区间并标注 2 倍光学变焦",
+      "source": "wikipedia"
+    }
+  ],
+  "editorialNotes": [
+    "一加系统相机专业模式的 ISO / 快门 / 白平衡滑块精确范围无法从官方资料核实，本档案不写入固定数值；内置相机滑块范围一律来自运行时 CameraCharacteristics 探测。",
+    "「大师模式」在不同 ColorOS 版本上的入口与定义未核实，不列为必修条目。",
+    "超广角等效焦距不在官方规格中，档案仅以 115° 视场角为准；约 14mm 为按全画幅换算的未验证参考值（focalLengthVerified=false）。"
+  ]
+}

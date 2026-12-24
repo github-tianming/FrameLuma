@@ -15,7 +15,10 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class NavigationSmokeTest {
 
-    @get:Rule
+    @get:Rule(order = 0)
+    val seedDeviceSetupComplete: SeedCompletedDeviceSetupRule = SeedCompletedDeviceSetupRule()
+
+    @get:Rule(order = 1)
     val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Test

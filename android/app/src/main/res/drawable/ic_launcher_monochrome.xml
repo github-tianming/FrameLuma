@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  单色主题图标（tasks 2.1，推导自 design/brand/gouying-logo-monochrome.svg）：
+  取景框 + 三分网格 + 对焦角标 + 光点，纯白图形由系统按主题着色。
+  安全区缩放与前景一致（0.82，中心 66dp 圆内）。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512"
+    android:tint="#FFFFFF">
+
+    <group
+        android:pivotX="256"
+        android:pivotY="256"
+        android:scaleX="0.82"
+        android:scaleY="0.82">
+
+        <path
+            android:pathData="M142,148 H370 A30,30 0 0,1 400,178 V334 A30,30 0 0,1 370,364 H142 A30,30 0 0,1 112,334 V178 A30,30 0 0,1 142,148 Z"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="14"
+            android:strokeLineJoin="round" />
+
+        <path
+            android:pathData="M208,156 V356 M304,156 V356 M120,220 H392 M120,292 H392"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="5"
+            android:strokeAlpha="0.35" />
+
+        <path
+            android:pathData="M250,186 L250,166 L270,166 M338,166 L358,166 L358,186 M358,254 L358,274 L338,274 M270,274 L250,274 L250,254"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+
+        <path
+            android:pathData="M304,158 m-62,0 a62,62 0 1,0 124,0 a62,62 0 1,0 -124,0"
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.14" />
+
+        <path
+            android:pathData="M304,188 m-32,0 a32,32 0 1,0 64,0 a32,32 0 1,0 -64,0"
+            android:fillColor="#FFFFFF" />
+    </group>
+</vector>

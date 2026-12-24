@@ -56,3 +56,4 @@ Shot 'E:\workspace\photograher-teacher\design\mockups\gouying-screens.html' 'E:\
 
 - 设计令牌与组件规范见 `openspec/changes/add-gouying-app/design.md` 决策 10，落地任务见 `tasks.md` 第 2 组。
 - 四个界面稿对应的 Compose 实现任务：首页 `tasks 6.2`、三分屏实验台 `tasks 7.6`、AI 相机指导层 `tasks 13.6`、练习点评 `tasks 16.6`；界面稿中出现的具体示范内容（如白平衡三格 3200K/5500K/8000K、准备度 86、总分 82）仅用于视觉示意。
+- 逐屏实现对照与偏差记录见 [`mockups/README.md`](mockups/README.md)（tasks 2.6）。
